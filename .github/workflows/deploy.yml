@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Focus
 
 on:
   push:
@@ -42,3 +42,40 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  netlify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          (cd dist && zip -qr ../site.zip .)
+          DEPLOY_ID=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            -H "Content-Type: application/zip" \
+            --data-binary @site.zip \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys" \
+            | python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])')
+          for i in $(seq 1 30); do
+            STATE=$(curl -fsS \
+              -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+              "https://api.netlify.com/api/v1/deploys/$DEPLOY_ID" \
+              | python3 -c 'import json, sys; print(json.load(sys.stdin)["state"])')
+            echo "Netlify deploy state: $STATE"
+            if [ "$STATE" = "ready" ]; then exit 0; fi
+            if [ "$STATE" = "error" ]; then exit 1; fi
+            sleep 2
+          done
+          exit 1

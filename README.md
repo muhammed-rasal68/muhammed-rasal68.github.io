@@ -58,9 +58,9 @@ Click the fullscreen button in the top-right corner of any page to go borderless
 
 ## Live site
 
-https://muhammed-rasal68.github.io/
+https://focushq.netlify.app/
 
-Deployed automatically to GitHub Pages from `main` via GitHub Actions.
+Deployed automatically to Netlify (and mirrored to GitHub Pages) from `main` via GitHub Actions.
 
 ## License
 
