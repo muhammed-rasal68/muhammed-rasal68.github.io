@@ -58,7 +58,7 @@ Click the fullscreen button in the top-right corner of any page to go borderless
 
 ## Live site
 
-https://focusbase.netlify.app/
+https://focusminute.netlify.app/
 
 Deployed automatically to Netlify (and mirrored to GitHub Pages) from `main` via GitHub Actions.
 
