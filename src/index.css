@@ -102,7 +102,7 @@ code,
   border-radius: 4px;
   color: var(--text-h);
 }
-.nl-wrap{
+div.nl-wrap{
    display:none;
 }
 
