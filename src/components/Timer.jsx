@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import FullscreenButton from "./FullscreenButton";
+import { useBackground } from "../backgrounds";
 
 const Timer = () => {
+  const { background } = useBackground();
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
   const [alarm, setAlarm] = useState(false);
@@ -57,7 +59,10 @@ const Timer = () => {
   const hasTime = seconds > 0;
 
   return (
-    <div className="page timer-page">
+    <div
+      className="page timer-page"
+      style={{ backgroundImage: `url("${background}")` }}
+    >
       <Link to="/" className="back-btn">
         ← Back
       </Link>

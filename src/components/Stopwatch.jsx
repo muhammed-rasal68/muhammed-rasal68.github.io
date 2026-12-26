@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import FullscreenButton from "./FullscreenButton";
+import { useBackground } from "../backgrounds";
 
 const Stopwatch = () => {
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
+  const { background } = useBackground();
 
   const toggle = () => setRunning((r) => !r);
   const reset = () => {
@@ -26,7 +28,10 @@ const Stopwatch = () => {
   };
 
   return (
-    <div className="page stopwatch-page">
+    <div
+      className="page stopwatch-page"
+      style={{ backgroundImage: `url("${background}")` }}
+    >
       <Link to="/" className="back-btn">
         ← Back
       </Link>
